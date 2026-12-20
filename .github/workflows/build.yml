@@ -33,6 +33,14 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
+            - name: Fix Java import
+        run: |
+          sed -i '/import android.view.ViewGroup;/a import android.view.View;' "$PROJECT_DIR/app/src/main/java/com/example/localtextvault/MainActivity.java"
+
+            - name: Fix Java import
+        run: |
+          sed -i '/import android.view.ViewGroup;/a import android.view.View;' "$PROJECT_DIR/app/src/main/java/com/example/localtextvault/MainActivity.java"
+
       - name: Build debug APK
         run: |
           cd "$PROJECT_DIR"
